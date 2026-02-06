@@ -18,7 +18,7 @@ Rather than focusing on accuracy, the analysis emphasizes **"recall, interpretab
 
 ## Dataset Overview
 
-- **Dataset**: Credit Card Transactions (*Kaggle*)
+- **Dataset**: Credit Card Transactions ([*Kaggle*](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud))
 - **Rows**: 284,807 transactions
 - **Fraud cases**: 492 (~0.17%)
 - **Features**:
@@ -26,7 +26,7 @@ Rather than focusing on accuracy, the analysis emphasizes **"recall, interpretab
   - Transaction `Amount`
   - Target variable `Class` (0 = Normal, 1 = Fraud)
 
-> Dataset not included due to GitHub size limits. Download from [Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
+> Dataset not included due to GitHub size limits.
 
 
 ---
@@ -59,8 +59,8 @@ Instead of utilizing all features, the approach purposefully limits the input fe
 
 This constrained feature set prioritizes:
 - Interpretability
-- Coefficient-level understanding
-- Alignment between EDA insights and model behavior
+- Transparency
+- Alignment between EDA and model
 
 ---
 
@@ -73,7 +73,7 @@ A **Logistic Regression** model is used as a strong, interpretable baseline.
 - Transparent coefficient interpretation
 - Stable under extreme class imbalance
 - Well-suited for risk-sensitive decision systems
-- Enables threshold-based control over recall and precision
+- Enables **threshold-based decision control**
 
 ### Key Modeling Choices
 
@@ -81,6 +81,16 @@ A **Logistic Regression** model is used as a strong, interpretable baseline.
 - Feature scaling via `StandardScaler`
 - `class_weight='balanced'` to address imbalance
 - Evaluation based on **precision–recall trade-offs**, not accuracy
+
+Accuracy was intentionally avoided.
+
+Primary metrics used:
+
+- **Recall (Fraud)** → ability to catch fraud  
+- **Precision (Fraud)** → operational cost of false alarms  
+- **Average Precision (PR-AUC)** → ranking quality under imbalance  
+- **ROC-AUC** → class separability validation  
+- **Confusion Matrix @ custom threshold** → business impact
 
 ---
 
@@ -90,14 +100,28 @@ Several values of the probability threshold were considered in an attempt to str
 
 | Threshold | Recall | Precision |
 |---------|--------|-----------|
-| 0.1 | Very High | Very Low |
-| 0.2 | High | Low |
-| 0.3–0.5 | Moderate | Improving |
+| 0.10 | Extremely High | Very Low |
+| **0.20 (Chosen)**| **Very High** | Low |
+| 0.30–0.50 | Moderate | Higher Precision |
 
-The selected threshold of **0.2** allows for prioritizing recall, accepting false positives to minimize the likelihood of fraud cases being missed.
+### Why 0.20?
+The chosen threshold priortizes catching fraud:
 
-This reflects real-world fraud systems, where:
 > It is safer to investigate valid transactions than to miss fraudulent ones.
+
+This reflects real-world fraud detection policy.
+
+---
+
+## ROC-AUC & PR Curve Interpretation
+
+- **ROC-AUC:** Confirms strong class separability  
+- **Average Precision:** Confirms effective fraud ranking  
+- **Precision–Recall Curve:** Used to guide deployment decisions
+
+Key insight:
+
+The model performs best as a **risk scoring system**, not a strict binary classifier.
 
 ---
 
@@ -121,17 +145,18 @@ This reinforces that **fraud detection is driven by behavioral anomalies**, not 
 
 - Accuracy is not a meaningful metric for fraud detection
 - Recall and decision thresholds are more important than the complexity of model
-- Logistic Regression is still a strong baseline model when combined with good EDA
-- Fraud detection is fundamentally a **risk management problem**, not a pure prediction task
+- Logistic Regression remains strong baseline with proper evaluation.
+- Fraud detection is fundamentally a **risk management problem**
 
 ---
 
 ## Project Status
 
-✅ Exploratory Data Analysis completed  
-✅ Feature behavior understood  
-✅ Model trained and interpreted  
-✅ Threshold trade-offs analyzed  
+- [x] Exploratory Data Analysis completed  
+- [x] Feature selection validated  
+- [x] Model trained and interpreted  
+- [x] Threshold optimized
+- [x] PR & ROC evaluation completed
 
 This project is considered complete for its current scope.
 
@@ -142,21 +167,21 @@ This project is considered complete for its current scope.
 - Advanced resampling techniques (SMOTE, undersampling)
 - Cost-sensitive learning approaches
 - Tree-based or ensemble models
-- Temporal and sequential fraud modeling
-- Deployment-oriented threshold optimization
+- Temporal fraud modeling
 
 ---
 
 ## Key Skills Demonstrated
 
 - Imbalanced classification
-- Risk-aware model evaluation
-- Interpretability-focused modeling
+- Threshold optimization
+- Precision-Recall evaluation
+- Model interptability
 - Business-aligned decision making
 - End-to-end ML workflow design
 
 📌 Note
 
-*This project is part of my learning journey in data analysis and machine learning. Feedback and suggestions are always welcome*.
+*This project is part of my machine learning journey. Feedback are always welcome*.
 
 — **Ghost**
